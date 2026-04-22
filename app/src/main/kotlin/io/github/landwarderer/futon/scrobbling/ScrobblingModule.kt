@@ -15,6 +15,9 @@ import io.github.landwarderer.futon.core.network.CurlLoggingInterceptor
 import io.github.landwarderer.futon.scrobbling.anilist.data.AniListAuthenticator
 import io.github.landwarderer.futon.scrobbling.anilist.data.AniListInterceptor
 import io.github.landwarderer.futon.scrobbling.anilist.domain.AniListScrobbler
+import io.github.landwarderer.futon.scrobbling.bangumi.data.BangumiAuthenticator
+import io.github.landwarderer.futon.scrobbling.bangumi.data.BangumiInterceptor
+import io.github.landwarderer.futon.scrobbling.bangumi.domain.BangumiScrobbler
 import io.github.landwarderer.futon.scrobbling.common.data.ScrobblerStorage
 import io.github.landwarderer.futon.scrobbling.common.domain.Scrobbler
 import io.github.landwarderer.futon.scrobbling.common.domain.model.ScrobblerService
@@ -73,6 +76,18 @@ object ScrobblingModule {
 
 	@Provides
 	@Singleton
+	@ScrobblerType(ScrobblerService.BANGUMI)
+	fun provideBangumiHttpClient(
+		@BaseHttpClient baseHttpClient: OkHttpClient,
+		authenticator: BangumiAuthenticator,
+		@ScrobblerType(ScrobblerService.BANGUMI) storage: ScrobblerStorage,
+	): OkHttpClient = baseHttpClient.newBuilder().apply {
+		authenticator(authenticator)
+		addInterceptor(BangumiInterceptor(storage))
+	}.build()
+
+	@Provides
+	@Singleton
 	fun provideKitsuRepository(
 		@ApplicationContext context: Context,
 		@ScrobblerType(ScrobblerService.KITSU) storage: ScrobblerStorage,
@@ -112,6 +127,13 @@ object ScrobblingModule {
 
 	@Provides
 	@Singleton
+	@ScrobblerType(ScrobblerService.BANGUMI)
+	fun provideBangumiStorage(
+		@ApplicationContext context: Context,
+	): ScrobblerStorage = ScrobblerStorage(context, ScrobblerService.BANGUMI)
+
+	@Provides
+	@Singleton
 	@ScrobblerType(ScrobblerService.KITSU)
 	fun provideKitsuStorage(
 		@ApplicationContext context: Context,
@@ -123,6 +145,13 @@ object ScrobblingModule {
 		shikimoriScrobbler: ShikimoriScrobbler,
 		aniListScrobbler: AniListScrobbler,
 		malScrobbler: MALScrobbler,
-		kitsuScrobbler: KitsuScrobbler
-	): Set<@JvmSuppressWildcards Scrobbler> = setOf(shikimoriScrobbler, aniListScrobbler, malScrobbler, kitsuScrobbler)
+		kitsuScrobbler: KitsuScrobbler,
+		bangumiScrobbler: BangumiScrobbler,
+	): Set<@JvmSuppressWildcards Scrobbler> = setOf(
+		shikimoriScrobbler,
+		aniListScrobbler,
+		malScrobbler,
+		kitsuScrobbler,
+		bangumiScrobbler,
+	)
 }

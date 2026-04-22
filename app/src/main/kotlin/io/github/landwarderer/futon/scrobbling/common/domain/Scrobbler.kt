@@ -80,6 +80,7 @@ abstract class Scrobbler(
 		val chapter = checkNotNull(chapters.findById(chapterId)) {
 			"Chapter $chapterId not found in this manga"
 		}
+		val volume = chapter.volume.coerceAtLeast(0)
 		val number = if (chapter.number > 0f) {
 			chapter.number.toInt()
 		} else {
@@ -87,7 +88,7 @@ abstract class Scrobbler(
 			chapters.indexOf(chapter) + 1
 		}
 		val entity = db.getScrobblingDao().find(scrobblerService.id, manga.id) ?: return
-		repository.updateRate(entity.id, entity.mangaId, number)
+		repository.updateRate(entity.id, entity.mangaId, number, volume)
 	}
 
 	suspend fun getScrobblingInfoOrNull(mangaId: Long): ScrobblingInfo? {

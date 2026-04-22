@@ -56,6 +56,12 @@
 			app:icon="@drawable/ic_kitsu" />
 
 		<Preference
+			android:key="bangumi"
+			android:summary="@string/loading_"
+			android:title="@string/bangumi"
+			app:icon="@drawable/ic_bangumi" />
+
+		<Preference
 			android:key="mal"
 			android:summary="@string/loading_"
 			android:title="@string/mal"

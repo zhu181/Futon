@@ -131,7 +131,7 @@ class MALRepository @Inject constructor(
 		saveRate(response, mangaId, scrobblerMangaId)
 	}
 
-	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int) {
+	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int, volume: Int) {
 		val body = FormBody.Builder()
 			.add("num_chapters_read", chapter.toString())
 		val url = BASE_API_URL.toHttpUrl().newBuilder()

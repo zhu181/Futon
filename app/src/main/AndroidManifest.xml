@@ -281,6 +281,7 @@
 				<data android:host="anilist-auth" />
 				<data android:host="mal-auth" />
 				<data android:host="kitsu-auth" />
+				<data android:host="bangumi-auth" />
 			</intent-filter>
 
 		</activity>

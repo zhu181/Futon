@@ -1,6 +1,7 @@
 package io.github.landwarderer.futon.scrobbling.common.domain
 
 import io.github.landwarderer.futon.scrobbling.anilist.data.AniListRepository
+import io.github.landwarderer.futon.scrobbling.bangumi.data.BangumiRepository
 import io.github.landwarderer.futon.scrobbling.common.data.ScrobblerRepository
 import io.github.landwarderer.futon.scrobbling.common.domain.model.ScrobblerService
 import io.github.landwarderer.futon.scrobbling.kitsu.data.KitsuRepository
@@ -14,6 +15,7 @@ class ScrobblerRepositoryMap @Inject constructor(
 	private val aniListRepository: Provider<AniListRepository>,
 	private val malRepository: Provider<MALRepository>,
 	private val kitsuRepository: Provider<KitsuRepository>,
+	private val bangumiRepository: Provider<BangumiRepository>,
 ) {
 
 	operator fun get(scrobblerService: ScrobblerService): ScrobblerRepository = when (scrobblerService) {
@@ -21,5 +23,6 @@ class ScrobblerRepositoryMap @Inject constructor(
 		ScrobblerService.ANILIST -> aniListRepository
 		ScrobblerService.MAL -> malRepository
 		ScrobblerService.KITSU -> kitsuRepository
+		ScrobblerService.BANGUMI -> bangumiRepository
 	}.get()
 }

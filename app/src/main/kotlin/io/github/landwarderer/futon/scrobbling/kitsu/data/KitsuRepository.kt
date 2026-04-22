@@ -163,7 +163,7 @@ class KitsuRepository(
 		saveRate(response, mangaId)
 	}
 
-	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int) {
+	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int, volume: Int) {
 		val payload = JSONObject()
 		payload.putJO("data") {
 			put("type", "libraryEntries")

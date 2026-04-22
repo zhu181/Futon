@@ -153,7 +153,7 @@ class AniListRepository @Inject constructor(
 		saveRate(response.getJSONObject("data").getJSONObject("SaveMediaListEntry"), mangaId)
 	}
 
-	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int) {
+	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int, volume: Int) {
 		val response = doRequest(
 			REQUEST_MUTATION,
 			"""

@@ -129,7 +129,7 @@ class ShikimoriRepository @Inject constructor(
 		saveRate(response, mangaId)
 	}
 
-	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int) {
+	override suspend fun updateRate(rateId: Int, mangaId: Long, chapter: Int, volume: Int) {
 		val payload = JSONObject()
 		payload.put(
 			"user_rate",
